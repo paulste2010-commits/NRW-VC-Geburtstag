@@ -1,0 +1,73 @@
+// Global Styles
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 26 26 46;
+    --foreground: 234 234 234;
+  }
+
+  * {
+    @apply border-nrw-border;
+  }
+
+  body {
+    @apply bg-nrw-bg-primary text-nrw-text-primary antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-nrw-bg-primary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-nrw-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-nrw-border-light;
+  }
+
+  /* Focus Visible */
+  :focus-visible {
+    @apply outline-none ring-2 ring-nrw-accent ring-offset-2 ring-offset-nrw-bg-primary;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-nrw-accent/30 text-nrw-text-primary;
+  }
+}
+
+@layer utilities {
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-nrw-accent to-red-400;
+  }
+
+  /* Glass Effect */
+  .glass {
+    @apply bg-nrw-bg-card/80 backdrop-blur-lg border border-nrw-border/50;
+  }
+
+  /* Animation Delays */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+}

@@ -1,0 +1,99 @@
+// Prisma Schema für SKY VC Geburtstagssystem
+// Datenbank: PostgreSQL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// ADMINISTRATOREN
+// ============================================
+model Admin {
+  id            String   @id @default(cuid())
+  username      String   @unique
+  passwordHash  String
+  permissions   String[] @default(["admin"])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("admins")
+}
+
+// ============================================
+// GRUPPEN (z.B. "Owner – Co-Owner", "Serverleitung")
+// ============================================
+model Group {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  color       String   @default("#ff0000")
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  ranks       Rank[]
+  birthdays   Birthday[]
+
+  @@map("groups")
+}
+
+// ============================================
+// RÄNGE (z.B. "Owner", "Co-Owner", "Serverleitung")
+// ============================================
+model Rank {
+  id        String   @id @default(cuid())
+  name      String
+  groupId   String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  group     Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  birthdays Birthday[]
+
+  @@unique([name, groupId])
+  @@map("ranks")
+}
+
+// ============================================
+// GEBURTSTAGE / MITGLIEDER
+// ============================================
+model Birthday {
+  id           String   @id @default(cuid())
+  discordId    String   @unique @db.VarChar(25) // Discord Snowflake
+  discordName  String   @db.VarChar(100)
+  birthDate    DateTime // Speichert Tag/Monat, Jahr für Alter optional
+  groupId      String
+  rankId       String
+  consent      Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  group        Group    @relation(fields: [groupId], references: [id])
+  rank         Rank     @relation(fields: [rankId], references: [id])
+
+  @@index([groupId])
+  @@index([rankId])
+  @@index([birthDate])
+  @@map("birthdays")
+}
+
+// ============================================
+// DISCORD KONFIGURATION
+// ============================================
+model DiscordConfig {
+  id                 String   @id @default(cuid())
+  webhookUrl         String   // Verschlüsselt gespeichert (nur Server)
+  webhookId          String?  // Webhook ID für API Calls
+  webhookToken       String?  // Webhook Token für API Calls
+  messageId          String?  // Discord Message ID für Updates
+  channelId          String?
+  lastSyncAt         DateTime?
+  lastSyncStatus     String?  // "success" | "error" | "pending"
+  lastSyncError      String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("discord_configs")
+}
