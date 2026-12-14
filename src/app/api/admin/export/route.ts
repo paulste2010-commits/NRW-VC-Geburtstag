@@ -18,14 +18,14 @@ export async function GET() {
       prisma.rank.findMany({ include: { group: true } }),
       prisma.discordConfig.findFirst(),
       prisma.admin.findMany({
-        select: { id: true, username: true, permissions: true, createdAt: true },
+        select: { id: true, username: true, permissions: true, createdAt: true, updatedAt: true },
       }),
     ])
 
     const exportData = {
       version: '1.0',
       exportedAt: new Date().toISOString(),
-      exportedBy: session.user.name,
+      exportedBy: session?.user?.name ?? 'unknown',
       data: {
         birthdays: birthdays.map(b => ({
           ...b,

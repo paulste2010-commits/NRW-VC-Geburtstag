@@ -10,7 +10,7 @@ import { Group, Rank } from '@/types'
 import Input from '@/components/ui/Input'
 import Select from '@/components/ui/Select'
 import Button from '@/components/ui/Button'
-import Card from '@/components/ui/Card'
+import Card, { CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card'
 import { useToast } from '@/components/ui/Toast'
 import { Calendar, User, Hash, Shield, Loader2 } from 'lucide-react'
 

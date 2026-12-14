@@ -47,8 +47,8 @@ export const publicBirthdaySchema = z.object({
   birthDate: birthDateSchema,
   groupId: z.string().min(1, 'Bitte wähle eine Gruppe'),
   rankId: z.string().min(1, 'Bitte wähle einen Rang'),
-  consent: z.literal(true, {
-    errorMap: () => ({ message: 'Du musst der Veröffentlichung zustimmen' }),
+  consent: z.boolean().refine((v) => v === true, {
+    message: 'Du musst der Veröffentlichung zustimmen',
   }),
 })
 

@@ -1,17 +1,18 @@
 // Input Component
 'use client'
 
-import { forwardRef, InputHTMLAttributes, LabelHTMLAttributes } from 'react'
+import { forwardRef, InputHTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string
   error?: string
   helperText?: string
+  icon?: ReactNode
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, helperText, id, ...props }, ref) => {
+  ({ className, label, error, helperText, icon, id, ...props }, ref) => {
     const inputId = id || label?.toLowerCase().replace(/\s+/g, '-')
 
     return (
@@ -24,22 +25,30 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             {label}
           </label>
         )}
-        <input
-          ref={ref}
-          id={inputId}
-          className={cn(
-            'w-full px-4 py-2.5 bg-nrw-bg-secondary border rounded-lg text-nrw-text-primary placeholder-nrw-text-muted',
-            'transition-colors duration-200',
-            'focus:outline-none focus:ring-2 focus:ring-nrw-accent focus:border-transparent',
-            'disabled:opacity-50 disabled:cursor-not-allowed',
-            error && 'border-red-500 focus:ring-red-500',
-            !error && 'border-nrw-border hover:border-nrw-border-light',
-            className
+        <div className="relative">
+          {icon && (
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-nrw-text-muted pointer-events-none flex items-center">
+              {icon}
+            </div>
           )}
-          aria-invalid={error ? 'true' : 'false'}
-          aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined}
-          {...props}
-        />
+          <input
+            ref={ref}
+            id={inputId}
+            className={cn(
+              'w-full px-4 py-2.5 bg-nrw-bg-secondary border rounded-lg text-nrw-text-primary placeholder-nrw-text-muted',
+              'transition-colors duration-200',
+              'focus:outline-none focus:ring-2 focus:ring-nrw-accent focus:border-transparent',
+              'disabled:opacity-50 disabled:cursor-not-allowed',
+              error && 'border-red-500 focus:ring-red-500',
+              !error && 'border-nrw-border hover:border-nrw-border-light',
+              icon && 'pl-11',
+              className
+            )}
+            aria-invalid={error ? 'true' : 'false'}
+            aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined}
+            {...props}
+          />
+        </div>
         {error && (
           <p id={`${inputId}-error`} className="mt-1.5 text-sm text-red-400" role="alert">
             {error}

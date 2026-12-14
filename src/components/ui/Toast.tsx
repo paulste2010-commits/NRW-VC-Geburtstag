@@ -70,6 +70,10 @@ interface ToastContextType {
   toasts: Toast[]
   showToast: (toast: Omit<Toast, 'id'>) => void
   hideToast: (id: string) => void
+  success: (title: string, message?: string) => void
+  error: (title: string, message?: string) => void
+  warning: (title: string, message?: string) => void
+  info: (title: string, message?: string) => void
 }
 
 const ToastContext = createContext<ToastContextType | null>(null)
@@ -91,8 +95,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setToasts(prev => prev.filter(t => t.id !== id))
   }, [])
 
+  const success = useCallback((title: string, message?: string) => showToast({ type: 'success', title, message }), [showToast])
+  const error = useCallback((title: string, message?: string) => showToast({ type: 'error', title, message }), [showToast])
+  const warning = useCallback((title: string, message?: string) => showToast({ type: 'warning', title, message }), [showToast])
+  const info = useCallback((title: string, message?: string) => showToast({ type: 'info', title, message }), [showToast])
+
   return (
-    <ToastContext.Provider value={{ toasts, showToast, hideToast }}>
+    <ToastContext.Provider value={{ toasts, showToast, hideToast, success, error, warning, info }}>
       {children}
       {toasts.map(toast => (
         <ToastComponent key={toast.id} toast={toast} onClose={hideToast} />

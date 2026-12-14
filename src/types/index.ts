@@ -1,6 +1,6 @@
 // Globale TypeScript Typen
 
-import { DefaultSession, DefaultUser } from 'next-auth'
+import { DefaultSession } from 'next-auth'
 import { JWT, DefaultJWT } from 'next-auth/jwt'
 
 // --------------------------------------------
@@ -14,7 +14,7 @@ declare module 'next-auth' {
     } & DefaultSession['user']
   }
 
-  interface User extends DefaultUser {
+  interface User {
     permissions: string[]
   }
 }
@@ -36,6 +36,7 @@ export type Group = {
   sortOrder: number
   createdAt: Date
   updatedAt: Date
+  ranks?: Rank[]
 }
 
 export type Rank = {

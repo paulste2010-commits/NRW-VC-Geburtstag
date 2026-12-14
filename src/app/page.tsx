@@ -7,13 +7,15 @@ import { Calendar, Cake, Users, Shield, Sparkles } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import BirthdayForm from '@/components/forms/BirthdayForm'
 import BirthdayList from '@/components/birthday/BirthdayList'
-import Card from '@/components/ui/Card'
+import Card, { CardContent } from '@/components/ui/Card'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'SKY VC Geburtstage',
   description: 'Trage dich in die offizielle Geburtstagsliste des SKY VC Discord Servers ein.',
 }
+
+export const dynamic = 'force-dynamic'
 
 // --------------------------------------------
 // Server Components: Daten laden

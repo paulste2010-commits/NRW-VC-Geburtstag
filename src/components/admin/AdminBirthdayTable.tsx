@@ -7,6 +7,7 @@ import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import Select from '@/components/ui/Select'
 import Modal, { ConfirmDialog } from '@/components/ui/Modal'
+import Card from '@/components/ui/Card'
 import AdminBirthdayForm from '@/components/forms/AdminBirthdayForm'
 import { formatBirthDate, groupBirthdaysByGroup } from '@/lib/utils'
 import { Search, Filter, Plus, Edit, Trash2, ChevronDown, ChevronUp, Calendar, User, Hash, Shield } from 'lucide-react'
@@ -227,9 +228,13 @@ export default function AdminBirthdayTable({
                     </td>
                     <td className="px-4 py-3 text-center">
                       {birthday.consent ? (
-                        <Shield className="h-5 w-5 text-green-400 mx-auto" title="Einverständnis erteilt" />
+                        <span title="Einverständnis erteilt" className="inline-block">
+                          <Shield className="h-5 w-5 text-green-400 mx-auto" aria-label="Einverständnis erteilt" />
+                        </span>
                       ) : (
-                        <Shield className="h-5 w-5 text-nrw-text-muted mx-auto" title="Kein Einverständnis" />
+                        <span title="Kein Einverständnis" className="inline-block">
+                          <Shield className="h-5 w-5 text-nrw-text-muted mx-auto" aria-label="Kein Einverständnis" />
+                        </span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-nrw-text-muted text-sm">

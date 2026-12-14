@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
     if (error instanceof Error && error.message === 'Keine Berechtigung') {
       return NextResponse.json({ error: 'Keine Berechtigung' }, { status: 403 })
     }
-    if (error instanceof Error && error.code === 'P2002') {
+    if (error instanceof Error && (error as Error & { code?: string }).code === 'P2002') {
       return NextResponse.json(
         { error: 'Ein Rang mit diesem Namen existiert bereits in dieser Gruppe' },
         { status: 409 }

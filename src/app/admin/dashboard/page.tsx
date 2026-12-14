@@ -6,8 +6,8 @@ import { redirect } from 'next/navigation'
 import { getServerSession } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
-import { Calendar, Users, List, Settings, TrendingUp, ArrowUpRight, Cake, Shield } from 'lucide-react'
-import Card from '@/components/ui/Card'
+import { Calendar, Users, List, Settings, TrendingUp, ArrowUpRight, Cake, Shield, type LucideIcon } from 'lucide-react'
+import Card, { CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { formatBirthDate, isBirthdayToday, getDaysUntilBirthday } from '@/lib/utils'
 
 export const metadata: Metadata = {
@@ -50,7 +50,7 @@ async function getStats() {
 function StatCard({ title, value, icon: Icon, color, href, trend }: {
   title: string
   value: number | string
-  icon: React.ComponentType<{ className?: string }>
+  icon: LucideIcon
   color: string
   href?: string
   trend?: string

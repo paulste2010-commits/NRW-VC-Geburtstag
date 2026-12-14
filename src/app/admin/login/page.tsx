@@ -10,7 +10,7 @@ import { Shield, AlertCircle, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import Input from '@/components/ui/Input'
 import Button from '@/components/ui/Button'
-import Card from '@/components/ui/Card'
+import Card, { CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card'
 import { useToast } from '@/components/ui/Toast'
 
 export default function AdminLoginPage() {

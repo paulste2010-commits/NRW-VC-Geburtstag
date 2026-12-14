@@ -146,3 +146,5 @@ export function ConfirmDialog({
     </Modal>
   )
 }
+
+export default Modal

@@ -1,4 +1,3 @@
-// TypeScript Declaration für Next.js
 /// <reference types="next" />
 /// <reference types="next/image-types/global" />
 

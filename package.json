@@ -27,8 +27,7 @@
     "clsx": "2.1.1",
     "tailwind-merge": "2.4.0",
     "react-hook-form": "7.52.1",
-    "@hookform/resolvers": "3.9.0",
-    "@auth/prisma-adapter": "2.4.2"
+    "@hookform/resolvers": "3.9.0"
   },
   "devDependencies": {
     "@types/node": "20.14.12",

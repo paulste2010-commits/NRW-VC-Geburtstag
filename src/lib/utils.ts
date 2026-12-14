@@ -93,19 +93,23 @@ export function compareBirthDates(a: Date | string, b: Date | string): number {
 // --------------------------------------------
 export function sortBirthdays(
   birthdays: Array<{
-    group: { sortOrder: number }
-    rank: { sortOrder: number }
+    group?: { sortOrder: number }
+    rank?: { sortOrder: number }
     birthDate: Date | string
   }>
 ) {
   return [...birthdays].sort((a, b) => {
     // 1. Gruppe
-    if (a.group.sortOrder !== b.group.sortOrder) {
-      return a.group.sortOrder - b.group.sortOrder
+    const groupA = a.group?.sortOrder ?? 0
+    const groupB = b.group?.sortOrder ?? 0
+    if (groupA !== groupB) {
+      return groupA - groupB
     }
     // 2. Rang
-    if (a.rank.sortOrder !== b.rank.sortOrder) {
-      return a.rank.sortOrder - b.rank.sortOrder
+    const rankA = a.rank?.sortOrder ?? 0
+    const rankB = b.rank?.sortOrder ?? 0
+    if (rankA !== rankB) {
+      return rankA - rankB
     }
     // 3. Geburtstag chronologisch
     return compareBirthDates(a.birthDate, b.birthDate)
@@ -117,11 +121,11 @@ export function sortBirthdays(
 // --------------------------------------------
 export function groupBirthdaysByGroup(
   birthdays: Array<{
-    group: { id: string; name: string; color: string; sortOrder: number }
-    rank: { id: string; name: string; sortOrder: number }
+    group?: { id: string; name: string; color: string; sortOrder: number }
+    rank?: { id: string; name: string; sortOrder: number }
     birthDate: Date | string
     discordName: string
-    discordId: string
+    discordId?: string
     consent: boolean
   }>
 ) {
@@ -140,6 +144,7 @@ export function groupBirthdaysByGroup(
   >()
 
   for (const b of birthdays) {
+    if (!b.group || !b.rank) continue
     const key = b.group.id
     if (!groups.has(key)) {
       groups.set(key, { group: b.group, members: [] })
@@ -148,7 +153,7 @@ export function groupBirthdaysByGroup(
       rank: b.rank,
       birthDate: b.birthDate,
       discordName: b.discordName,
-      discordId: b.discordId,
+      discordId: b.discordId ?? '',
       consent: b.consent,
     })
   }

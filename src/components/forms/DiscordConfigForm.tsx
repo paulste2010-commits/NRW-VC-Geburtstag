@@ -6,8 +6,9 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { discordConfigSchema, DiscordConfigInput } from '@/lib/validation'
 import Input from '@/components/ui/Input'
 import Button from '@/components/ui/Button'
-import Card from '@/components/ui/Card'
+import Card, { CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card'
 import { useToast } from '@/components/ui/Toast'
+import { cn } from '@/lib/utils'
 import { Loader2, CheckCircle, AlertCircle } from 'lucide-react'
 
 interface DiscordConfigFormProps {
@@ -97,6 +98,7 @@ export default function DiscordConfigForm({
       </CardHeader>
 
       <CardContent className="space-y-5">
+        <form onSubmit={handleSubmit(handleSave)} className="space-y-5">
         <Input
           {...register('webhookUrl')}
           label="Webhook-URL"
@@ -126,7 +128,7 @@ export default function DiscordConfigForm({
 
         {/* Buttons */}
         <div className="flex gap-3 pt-4 border-t border-nrw-border">
-          <Button type="submit" onClick={handleSave} loading={loading} className="flex-1">
+          <Button type="submit" loading={loading} className="flex-1">
             Speichern
           </Button>
           <Button type="button" variant="outline" onClick={handleTest} loading={loading}>
@@ -138,6 +140,7 @@ export default function DiscordConfigForm({
           <strong>Wichtig:</strong> Die Webhook-URL wird nur serverseitig gespeichert und niemals im Frontend angezeigt.
           Nach dem Speichern ist das Feld aus Sicherheitsgründen leer.
         </div>
+        </form>
       </CardContent>
     </Card>
   )
